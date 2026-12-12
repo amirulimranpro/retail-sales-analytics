@@ -1,0 +1,5 @@
+expression DataFolderPath = "C:\path\to\retail-sales-analytics\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 855aa9d6-52c5-5b84-b566-f560729a64ba
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Text

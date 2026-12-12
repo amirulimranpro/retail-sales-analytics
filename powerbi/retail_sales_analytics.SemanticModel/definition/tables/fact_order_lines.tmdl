@@ -1,0 +1,174 @@
+table fact_order_lines
+	lineageTag: ad94e1e2-308a-5209-b3eb-ad7bdd21b366
+
+	column row_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 910d0a8b-82d8-5859-ad29-c1b3fb486434
+		summarizeBy: none
+		sourceColumn: row_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: ed98b526-4e3a-5668-bc74-a50aa8f6056d
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0d6d5b80-1ee9-56aa-a489-b585684ce6ff
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 93312e26-65b7-5bf2-ba24-643072616b0b
+		summarizeBy: none
+		sourceColumn: ship_date
+
+		annotation SummarizationSetBy = Automatic
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ae9e490-8931-57de-8e4b-eedad92277f6
+		summarizeBy: none
+		sourceColumn: ship_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_mode
+		dataType: string
+		lineageTag: 59f82c88-67fe-54a3-81f3-d1867d995e82
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 0efa7383-501b-57b0-90a6-c701373c56f5
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 56353c07-d82c-5327-b275-2527cb4577e1
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2db15ac8-d7ef-581a-8e32-9208bc92471c
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 067ac685-e23d-5715-8d9f-0d2c138e42fa
+		summarizeBy: none
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: #,##0
+		lineageTag: efafcc81-b20c-5e97-b57a-5d11fba6b60e
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fb97fbfc-b606-5776-b17f-fb45bf632b7d
+		summarizeBy: none
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_band
+		dataType: string
+		lineageTag: 503d795a-febc-56d0-83c9-9c6bcd1c7de8
+		summarizeBy: none
+		sourceColumn: discount_band
+		sortByColumn: discount_band_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit
+		dataType: double
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		lineageTag: 0d051ea9-ebee-5415-bd75-670abf26f904
+		summarizeBy: none
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column implied_cost
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 3449390d-11a8-5027-9338-eded39bd92c9
+		summarizeBy: none
+		sourceColumn: implied_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_margin_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: a80bff1c-5168-5e39-b182-8223747d959f
+		summarizeBy: none
+		sourceColumn: profit_margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_loss_making
+		dataType: int64
+		formatString: 0
+		lineageTag: 00e054d2-e1de-50b6-9649-4cccffb3dfcd
+		summarizeBy: none
+		sourceColumn: is_loss_making
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_band_sort = IF(fact_order_lines[discount] = 0, 1, IF(fact_order_lines[discount] <= 0.2, 2, IF(fact_order_lines[discount] <= 0.4, 3, 4)))
+		dataType: int64
+		isHidden
+		lineageTag: 0f77fa42-a91c-557a-b7cc-202bd4af25cf
+		summarizeBy: none
+
+	partition fact_order_lines = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_order_lines.csv"), [Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_days", Int64.Type}, {"ship_mode", type text}, {"customer_id", type text}, {"geo_key", Int64.Type}, {"product_key", Int64.Type}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"discount_band", type text}, {"profit", type number}, {"implied_cost", type number}, {"profit_margin_pct", type number}, {"is_loss_making", Int64.Type}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

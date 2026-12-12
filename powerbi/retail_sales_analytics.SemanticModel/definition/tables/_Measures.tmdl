@@ -1,0 +1,116 @@
+table _Measures
+	lineageTag: f67e65fd-2d72-5de2-b034-3e5343666e1d
+
+	measure 'Total Revenue' =
+			SUM(fact_order_lines[sales])
+		formatString: $#,##0
+		displayFolder: 01. Core Financials
+		lineageTag: 90ec3cdf-e177-5357-8156-2585e2bb0112
+
+	measure 'Total Profit' =
+			SUM(fact_order_lines[profit])
+		formatString: $#,##0;-$#,##0;$0
+		displayFolder: 01. Core Financials
+		lineageTag: 8ca29833-ad57-54b1-b9d8-ddc87121ebd6
+
+	measure 'Implied Cost' =
+			SUM(fact_order_lines[implied_cost])
+		formatString: $#,##0
+		displayFolder: 01. Core Financials
+		lineageTag: a8fafee8-29a7-5ad3-8290-855d030d262c
+
+	measure 'Profit Margin (%)' =
+			DIVIDE([Total Profit], [Total Revenue])
+		formatString: 0.00%
+		displayFolder: 01. Core Financials
+		lineageTag: 88dcb48c-d51e-5db0-8660-7af0dad89063
+
+	measure 'Total Orders' =
+			DISTINCTCOUNT(fact_order_lines[order_id])
+		formatString: #,##0
+		displayFolder: 02. Orders & Volume
+		lineageTag: c946bc1b-8b64-58e4-8976-879b2f2fb850
+
+	measure 'Total Units Sold' =
+			SUM(fact_order_lines[quantity])
+		formatString: #,##0
+		displayFolder: 02. Orders & Volume
+		lineageTag: 029d8a10-18d2-5573-a1bd-61d14ea0f4df
+
+	measure 'Average Order Value' =
+			DIVIDE([Total Revenue], [Total Orders])
+		formatString: $#,##0.00
+		displayFolder: 02. Orders & Volume
+		lineageTag: e46e7e24-e9c6-56fa-a313-12affca94f19
+
+	measure 'Avg Ship Days' =
+			AVERAGE(fact_order_lines[ship_days])
+		formatString: 0.0" days"
+		displayFolder: 02. Orders & Volume
+		lineageTag: b365530a-37f9-5aa1-8c34-29b79d2adb95
+
+	measure 'Revenue YoY (%)' =
+			VAR PY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dim_date[date_key]))
+			RETURN
+			DIVIDE([Total Revenue] - PY, PY)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03. Time Intelligence
+		lineageTag: 30e9ad4d-0fa0-5820-ace9-a37fd75857c3
+
+	measure 'Profit YoY (%)' =
+			VAR PY = CALCULATE([Total Profit], SAMEPERIODLASTYEAR(dim_date[date_key]))
+			RETURN
+			DIVIDE([Total Profit] - PY, PY)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03. Time Intelligence
+		lineageTag: 50dd8feb-36ca-50a7-86c2-22aa351a73d3
+
+	measure 'Average Discount (%)' =
+			AVERAGE(fact_order_lines[discount])
+		formatString: 0.0%
+		displayFolder: 04. Discount & Risk
+		lineageTag: ea351de7-c142-5cd9-9054-1677a991c94c
+
+	measure 'Loss-Making Lines' =
+			CALCULATE(COUNTROWS(fact_order_lines), fact_order_lines[is_loss_making] = 1)
+		formatString: #,##0
+		displayFolder: 04. Discount & Risk
+		lineageTag: eb2bb2c9-38c9-5715-b78b-0815af6a1cae
+
+	measure 'Loss Line Rate (%)' =
+			DIVIDE([Loss-Making Lines], COUNTROWS(fact_order_lines))
+		formatString: 0.0%
+		displayFolder: 04. Discount & Risk
+		lineageTag: e1583d8d-fab2-5f91-84f0-a1c9ac5f13dc
+
+	measure 'Active Customers' =
+			DISTINCTCOUNT(fact_order_lines[customer_id])
+		formatString: #,##0
+		displayFolder: 05. Customer Value
+		lineageTag: 127f5939-654d-5fc2-921e-459e57d48cca
+
+	measure 'Profit per Customer' =
+			DIVIDE([Total Profit], [Active Customers])
+		formatString: $#,##0.00
+		displayFolder: 05. Customer Value
+		lineageTag: 7f933864-3ac0-5a6f-ab2b-dc51fa519c6a
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 4254b1d3-346c-5d99-a77a-6ca518e55210
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [Placeholder = text], {})
+			in
+				Source
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "3667b7275b129d72bdc6",
+  "displayName": "Executive Sales Overview",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

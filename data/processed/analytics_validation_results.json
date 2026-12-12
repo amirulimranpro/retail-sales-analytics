@@ -1,0 +1,302 @@
+{
+  "reconciliation": {
+    "raw_rows": 9994,
+    "dropped_business_duplicates": 1,
+    "clean_rows": 9993,
+    "raw_sales_usd": 2297200.86,
+    "clean_sales_usd": 2296919.49,
+    "raw_profit_usd": 286397.02,
+    "clean_profit_usd": 286409.08,
+    "dim_date_rows": 1466,
+    "dim_customer_rows": 793,
+    "dim_product_rows": 1894,
+    "dim_geography_rows": 632
+  },
+  "overall_kpis": {
+    "total_revenue_usd": 2296919.49,
+    "total_profit_usd": 286409.08,
+    "profit_margin_pct": 12.47,
+    "total_orders": 5009,
+    "total_quantity": 37871,
+    "avg_order_value_usd": 458.56,
+    "loss_making_lines": 1870,
+    "loss_making_line_pct": 18.71
+  },
+  "by_category": [
+    {
+      "category": "Technology",
+      "revenue": 836154.03,
+      "profit": 145454.95,
+      "orders": 1544,
+      "margin_pct": 17.4
+    },
+    {
+      "category": "Office Supplies",
+      "revenue": 719047.03,
+      "profit": 122490.8,
+      "orders": 3742,
+      "margin_pct": 17.04
+    },
+    {
+      "category": "Furniture",
+      "revenue": 741718.42,
+      "profit": 18463.33,
+      "orders": 1764,
+      "margin_pct": 2.49
+    }
+  ],
+  "top5_subcategories_by_profit": [
+    {
+      "category": "Technology",
+      "sub_category": "Copiers",
+      "revenue": 149528.03,
+      "profit": 55617.82,
+      "avg_discount": 0.16,
+      "margin_pct": 37.2
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Phones",
+      "revenue": 330007.05,
+      "profit": 44515.73,
+      "avg_discount": 0.15,
+      "margin_pct": 13.49
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Accessories",
+      "revenue": 167380.32,
+      "profit": 41936.64,
+      "avg_discount": 0.08,
+      "margin_pct": 25.05
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Paper",
+      "revenue": 78479.21,
+      "profit": 34053.57,
+      "avg_discount": 0.07,
+      "margin_pct": 43.39
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Binders",
+      "revenue": 203412.73,
+      "profit": 30221.76,
+      "avg_discount": 0.37,
+      "margin_pct": 14.86
+    }
+  ],
+  "bottom3_subcategories_by_profit": [
+    {
+      "category": "Office Supplies",
+      "sub_category": "Supplies",
+      "revenue": 46673.54,
+      "profit": -1189.1,
+      "avg_discount": 0.08,
+      "margin_pct": -2.55
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Bookcases",
+      "revenue": 114880.0,
+      "profit": -3472.56,
+      "avg_discount": 0.21,
+      "margin_pct": -3.02
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Tables",
+      "revenue": 206965.53,
+      "profit": -17725.48,
+      "avg_discount": 0.26,
+      "margin_pct": -8.56
+    }
+  ],
+  "by_region": [
+    {
+      "region": "West",
+      "revenue": 725457.82,
+      "profit": 108418.45,
+      "orders": 1611,
+      "avg_discount": 0.11,
+      "margin_pct": 14.94
+    },
+    {
+      "region": "East",
+      "revenue": 678499.87,
+      "profit": 91534.84,
+      "orders": 1401,
+      "avg_discount": 0.15,
+      "margin_pct": 13.49
+    },
+    {
+      "region": "South",
+      "revenue": 391721.9,
+      "profit": 46749.43,
+      "orders": 822,
+      "avg_discount": 0.15,
+      "margin_pct": 11.93
+    },
+    {
+      "region": "Central",
+      "revenue": 501239.89,
+      "profit": 39706.36,
+      "orders": 1175,
+      "avg_discount": 0.24,
+      "margin_pct": 7.92
+    }
+  ],
+  "by_year": [
+    {
+      "year": 2015,
+      "revenue": 483966.13,
+      "profit": 49556.03,
+      "orders": 969,
+      "margin_pct": 10.24
+    },
+    {
+      "year": 2016,
+      "revenue": 470532.51,
+      "profit": 61618.6,
+      "orders": 1038,
+      "margin_pct": 13.1
+    },
+    {
+      "year": 2017,
+      "revenue": 609205.6,
+      "profit": 81795.17,
+      "orders": 1315,
+      "margin_pct": 13.43
+    },
+    {
+      "year": 2018,
+      "revenue": 733215.26,
+      "profit": 93439.27,
+      "orders": 1687,
+      "margin_pct": 12.74
+    }
+  ],
+  "by_discount_band": [
+    {
+      "discount_band": "0% (No Discount)",
+      "lines": 4798,
+      "revenue": 1087908.47,
+      "profit": 320987.6,
+      "loss_lines": 0,
+      "margin_pct": 29.51,
+      "loss_rate_pct": 0.0
+    },
+    {
+      "discount_band": "1% - 20%",
+      "lines": 3803,
+      "revenue": 846522.24,
+      "profit": 100785.47,
+      "loss_lines": 523,
+      "margin_pct": 11.91,
+      "loss_rate_pct": 13.75
+    },
+    {
+      "discount_band": "21% - 40%",
+      "lines": 459,
+      "revenue": 233856.53,
+      "profit": -35805.41,
+      "loss_lines": 414,
+      "margin_pct": -15.31,
+      "loss_rate_pct": 90.2
+    },
+    {
+      "discount_band": "> 40% (Deep Discount)",
+      "lines": 933,
+      "revenue": 128632.25,
+      "profit": -99558.59,
+      "loss_lines": 933,
+      "margin_pct": -77.4,
+      "loss_rate_pct": 100.0
+    }
+  ],
+  "top5_customers_by_revenue": [
+    {
+      "customer_id": "SM-20320",
+      "customer_name": "Sean Miller",
+      "segment": "Home Office",
+      "revenue": 25043.05,
+      "profit": -1980.74,
+      "orders": 5
+    },
+    {
+      "customer_id": "TC-20980",
+      "customer_name": "Tamara Chand",
+      "segment": "Corporate",
+      "revenue": 19052.22,
+      "profit": 8981.32,
+      "orders": 5
+    },
+    {
+      "customer_id": "RB-19360",
+      "customer_name": "Raymond Buch",
+      "segment": "Consumer",
+      "revenue": 15117.34,
+      "profit": 6976.1,
+      "orders": 6
+    },
+    {
+      "customer_id": "TA-21385",
+      "customer_name": "Tom Ashbrook",
+      "segment": "Home Office",
+      "revenue": 14595.62,
+      "profit": 4703.79,
+      "orders": 4
+    },
+    {
+      "customer_id": "AB-10105",
+      "customer_name": "Adrian Barton",
+      "segment": "Consumer",
+      "revenue": 14473.57,
+      "profit": 5444.81,
+      "orders": 10
+    }
+  ],
+  "top5_customers_by_profit": [
+    {
+      "customer_id": "TC-20980",
+      "customer_name": "Tamara Chand",
+      "segment": "Corporate",
+      "revenue": 19052.22,
+      "profit": 8981.32,
+      "orders": 5
+    },
+    {
+      "customer_id": "RB-19360",
+      "customer_name": "Raymond Buch",
+      "segment": "Consumer",
+      "revenue": 15117.34,
+      "profit": 6976.1,
+      "orders": 6
+    },
+    {
+      "customer_id": "SC-20095",
+      "customer_name": "Sanjit Chand",
+      "segment": "Consumer",
+      "revenue": 14142.33,
+      "profit": 5757.41,
+      "orders": 9
+    },
+    {
+      "customer_id": "HL-15040",
+      "customer_name": "Hunter Lopez",
+      "segment": "Consumer",
+      "revenue": 12873.3,
+      "profit": 5622.43,
+      "orders": 6
+    },
+    {
+      "customer_id": "AB-10105",
+      "customer_name": "Adrian Barton",
+      "segment": "Consumer",
+      "revenue": 14473.57,
+      "profit": 5444.81,
+      "orders": 10
+    }
+  ]
+}

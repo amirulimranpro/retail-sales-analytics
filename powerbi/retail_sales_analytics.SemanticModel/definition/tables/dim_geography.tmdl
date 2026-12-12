@@ -1,0 +1,69 @@
+table dim_geography
+	lineageTag: baf4c579-1bba-5df4-96fb-33aa2ed334d8
+
+	column geo_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 5fbc2c99-841b-5b0b-afd7-2eadff536bf8
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		dataCategory: Country
+		lineageTag: 599ff90f-e5af-591e-ac65-fe8d87c184cb
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: e168cc60-5a90-5525-8dad-e885432db5a7
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: 2945825d-af76-5371-a3be-2cc09e102a7e
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		dataCategory: City
+		lineageTag: fe9b6e12-93dc-5907-be64-f6d04c5d60c2
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		dataCategory: PostalCode
+		lineageTag: d16d6037-9167-526f-98e7-7a867eb9962d
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_geography = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_geography.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"geo_key", Int64.Type}, {"country", type text}, {"region", type text}, {"state", type text}, {"city", type text}, {"postal_code", type text}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

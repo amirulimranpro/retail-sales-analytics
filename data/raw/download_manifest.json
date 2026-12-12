@@ -1,0 +1,33 @@
+{
+  "dataset_name": "Sample Superstore Transactional Retail Dataset",
+  "source_url": "https://raw.githubusercontent.com/mikemooreviz/superstore/master/superstore.csv",
+  "origin": "Tableau Public Educational Sample Dataset (public mirror)",
+  "licence": "Public educational / portfolio benchmark dataset (non-commercial learning & portfolio use)",
+  "retrieved_at_utc": "2026-12-11T21:58:41.942603+00:00",
+  "filename": "superstore_orders.csv",
+  "bytes": 2307012,
+  "sha256": "39dc0f3bd5ab219aca7b5845edebd60f5b6820093ec40552085513045fc3afa0",
+  "columns_detected": [
+    "\u00ef\u00bb\u00bfRow ID",
+    "Order ID",
+    "Order Date",
+    "Ship Date",
+    "Ship Mode",
+    "Customer ID",
+    "Customer Name",
+    "Segment",
+    "Country",
+    "City",
+    "State",
+    "Postal Code",
+    "Region",
+    "Product ID",
+    "Category",
+    "Sub-Category",
+    "Product Name",
+    "Sales",
+    "Quantity",
+    "Discount",
+    "Profit"
+  ]
+}
