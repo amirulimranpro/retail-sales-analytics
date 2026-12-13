@@ -26,13 +26,35 @@ This project analyses four years of transactional retail orders (`2015–2018`, 
 ---
 
 ## 4. Analysis and Dashboard
-1. **Excel & Data Cleaning:** Audited five raw data issues without fabricating financial figures—stripped UTF-8 BOM formatting, removed 1 exact business-duplicate line (`Row ID 3407`), created surrogate keys for `32` reused `Product ID`s, zero-padded `438` 4-digit US East Coast ZIP codes, and labelled `11` missing Burlington VT ZIPs as `'MISSING'` ([`docs/cleaning_log.md`](docs/cleaning_log.md)).
-2. **SQL Data Analysis:** Loaded the 5 Star Schema tables into MySQL, verified `$0.0000` variance on `sales - profit = implied_cost` (`sql/03`), and answered 6 commercial questions in [`sql/04_exploratory_analysis.sql`](sql/04_exploratory_analysis.sql) and [`sql/05_business_analysis_queries.sql`](sql/05_business_analysis_queries.sql).
-3. **Power BI Modelling:** Separated order-line vs. order-header granularity via `DISTINCTCOUNT(order_id)` (`5,009` orders vs. `9,993` lines) and computed weighted margin via `DIVIDE([Total Profit], [Total Revenue])` ([`powerbi/POWER_BI_GUIDE.md`](powerbi/POWER_BI_GUIDE.md)).
-4. **Dashboards:** Three report pages covering sales trends, category/regional margins, and discount-band customer analysis:
+1. **Excel & Data Cleaning:** Audited five raw data issues without fabricating financial figures—stripped UTF-8 BOM formatting, removed 1 exact business-duplicate line (`Row ID 3407`), created surrogate keys for `32` reused `Product ID`s, zero-padded `438` 4-digit US East Coast ZIP codes, and labelled `11` missing Burlington VT ZIPs as `'MISSING'` in [`excel/retail_sales_cleaning_and_qa.xlsx`](excel/retail_sales_cleaning_and_qa.xlsx) ([`docs/cleaning_log.md`](docs/cleaning_log.md) • [formula validation checks](screenshots/excel/01_data_quality_checks.jpg)).
+
+![Excel PivotTable — Sales, Profit and Loss-Making Lines by Discount Band](screenshots/excel/02_pivottable_discount_bands.jpg)
+2. **Power BI Modelling & Report Pages:** Separated order-line vs. order-header granularity via `DISTINCTCOUNT(order_id)` (`5,009` orders vs. `9,993` lines) and computed weighted margin via `DIVIDE([Total Profit], [Total Revenue])` ([`powerbi/POWER_BI_GUIDE.md`](powerbi/POWER_BI_GUIDE.md)). Completed pages in `screenshots/powerbi/`:
    - [Page 1 — Executive Sales Overview](screenshots/powerbi/page1_executive_sales.jpg)
    - [Page 2 — Product & Regional Performance](screenshots/powerbi/page2_product_regional.jpg)
    - [Page 3 — Customer & Profitability Analysis](screenshots/powerbi/page3_customer_profitability.jpg)
+3. **SQL Data Analysis:** Loaded the 5 Star Schema tables into MySQL ([`01_create_schema_and_tables.sql`](sql/01_create_schema_and_tables.sql), [`02_load_data.sql`](sql/02_load_data.sql)), verified `$0.0000` variance on `sales - profit = implied_cost` ([`03_data_validation_checks.sql`](sql/03_data_validation_checks.sql)), and answered commercial questions in [`04_exploratory_analysis.sql`](sql/04_exploratory_analysis.sql) and [`05_business_analysis_queries.sql`](sql/05_business_analysis_queries.sql).
+
+Example query from [`sql/05_business_analysis_queries.sql`](sql/05_business_analysis_queries.sql) evaluating profit margin and loss-making line rates across discount bands:
+
+```sql
+SELECT
+    discount_band,
+    COUNT(*)                                                       AS order_lines,
+    ROUND(SUM(sales), 2)                                           AS revenue_usd,
+    ROUND(SUM(profit), 2)                                          AS profit_usd,
+    ROUND(SUM(profit) / SUM(sales) * 100, 2)                       AS profit_margin_pct,
+    SUM(is_loss_making)                                            AS loss_lines,
+    ROUND(SUM(is_loss_making) / COUNT(*) * 100, 2)                 AS loss_rate_pct
+FROM fact_order_lines
+GROUP BY discount_band
+ORDER BY CASE discount_band
+    WHEN '0% (No Discount)'      THEN 1
+    WHEN '1% - 20%'              THEN 2
+    WHEN '21% - 40%'             THEN 3
+    WHEN '> 40% (Deep Discount)' THEN 4
+END;
+```
 
 ---
 
@@ -92,7 +114,8 @@ retail-sales-analytics/
 ├── powerbi/                  # PBIP/TMDL/PBIR project, theme & POWER_BI_GUIDE.md
 ├── python/                   # Core Pandas scripts & requirements.txt
 ├── screenshots/
-│   └── powerbi/              # Verified Power BI screenshots (Pages 1-3)
+│   ├── excel/                # Excel formula validation & PivotTable screenshots
+│   └── powerbi/              # Verified Power BI report screenshots (Pages 1-3)
 ├── sql/                      # MySQL 8 schema, relative load script, validation & analysis queries
 └── README.md
 ```
